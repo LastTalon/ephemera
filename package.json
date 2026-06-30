@@ -1,0 +1,54 @@
+{
+	"name": "@rbxts/ephemera",
+	"version": "0.1.0",
+	"description": "A library for managing disposable, non-critical, ephemeral remnants in Roblox.",
+	"private": true,
+	"scripts": {
+		"build": "rbxtsc",
+		"watch": "rbxtsc -w",
+		"sync": "npm run build && concurrently --kill-others npm:watch npm:rojo:serve",
+		"bundle": "npm run build && npm run rojo:build",
+		"lint": "eslint src --max-warnings=0",
+		"format": "prettier --write src",
+		"tools": "mise install",
+		"rojo:serve": "rojo serve",
+		"rojo:build": "rojo build -o build.rbxl",
+		"publish": "echo \"Publishing currently not supported\" >&2 && exit 1",
+		"prepublishOnly": "npm run build"
+	},
+	"keywords": [
+		"roblox-ts",
+		"roblox",
+		"typescript"
+	],
+	"repository": "github:LastTalon/ephemera",
+	"author": "Lucas Gangstad <lucas@lasttalon.dev>",
+	"license": "MIT",
+	"types": "out/index.d.ts",
+	"main": "out/lib/init.lua",
+	"files": [
+		"out",
+		"!**/*.tsbuildinfo"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"dependencies": {
+		"@rbxts/services": "^1.6.0"
+	},
+	"devDependencies": {
+		"@rbxts/compiler-types": "^3.0.0-types.0",
+		"@rbxts/testez": "^0.4.2-ts.0",
+		"@rbxts/types": "^1.0.933",
+		"@typescript-eslint/eslint-plugin": "^8.62.1",
+		"@typescript-eslint/parser": "^8.62.1",
+		"concurrently": "^10.0.3",
+		"eslint": "^8.57.1",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-prettier": "^5.5.6",
+		"eslint-plugin-roblox-ts": "^1.4.0",
+		"prettier": "^3.9.4",
+		"roblox-ts": "^3.0.0",
+		"typescript": "^5.9.3"
+	}
+}
